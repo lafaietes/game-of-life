@@ -14,7 +14,7 @@
     "title": "Origem e conceção",
     "seconds": 40,
     "status": "review",
-    "description": "Comparação de estados, jogo sem jogadores; retratos locais opcionais.",
+    "description": "Origem e conceção — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/02-origins/index.html"
   },
   {
@@ -23,7 +23,7 @@
     "title": "O nascimento de um fenómeno",
     "seconds": 35,
     "status": "review",
-    "description": "Gardner, Gosper e Lifeline; artigo original por importar.",
+    "description": "O nascimento de um fenómeno — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/03-discovery/index.html"
   },
   {
@@ -32,7 +32,7 @@
     "title": "Da matemática à cultura informática",
     "seconds": 20,
     "status": "review",
-    "description": "BYTE e Dazzler-LIFE; capa original por importar, referência cultural por desenvolver.",
+    "description": "Da matemática à cultura informática — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/04-computer-culture/index.html"
   },
   {
@@ -41,7 +41,7 @@
     "title": "A matemática do Jogo da Vida",
     "seconds": 65,
     "status": "review",
-    "description": "Espaço discreto, regras e atualização simultânea.",
+    "description": "A matemática do Jogo da Vida — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/05-rules/index.html"
   },
   {
@@ -50,7 +50,7 @@
     "title": "A dinâmica dos padrões",
     "seconds": 50,
     "status": "review",
-    "description": "Padrões e evolução do R-pentominó.",
+    "description": "A dinâmica dos padrões — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/06-patterns/index.html"
   },
   {
@@ -59,7 +59,7 @@
     "title": "Dos padrões à construção",
     "seconds": 60,
     "status": "review",
-    "description": "Canhão de Gosper e inversão lógica de um sinal.",
+    "description": "Dos padrões à construção — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/07-construction/index.html"
   },
   {
@@ -67,8 +67,8 @@
     "number": "08",
     "title": "Computação e autorreprodução",
     "seconds": 60,
-    "status": "draft",
-    "description": "Universalidade, Rendell, Linear Propagator.",
+    "status": "review",
+    "description": "Computação e autorreprodução — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/08-computation/index.html"
   },
   {
@@ -76,8 +76,8 @@
     "number": "09",
     "title": "O Jogo da Vida dentro do Jogo da Vida",
     "seconds": 55,
-    "status": "draft",
-    "description": "OTCA metapixel e níveis de abstração.",
+    "status": "review",
+    "description": "O Jogo da Vida dentro do Jogo da Vida — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/09-metapixel/index.html"
   },
   {
@@ -85,8 +85,8 @@
     "number": "10",
     "title": "Para além da grelha quadrada",
     "seconds": 40,
-    "status": "draft",
-    "description": "Geometrias alternativas e vizinhanças.",
+    "status": "review",
+    "description": "Para além da grelha quadrada — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/10-geometry/index.html"
   },
   {
@@ -94,8 +94,8 @@
     "number": "11",
     "title": "A influência nos mundos virtuais",
     "seconds": 40,
-    "status": "draft",
-    "description": "Will Wright e SimCity.",
+    "status": "review",
+    "description": "A influência nos mundos virtuais — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/11-virtual-worlds/index.html"
   },
   {
@@ -103,8 +103,8 @@
     "number": "12",
     "title": "Vida artificial",
     "seconds": 55,
-    "status": "draft",
-    "description": "Creatures, Bandersnatch, Plaything.",
+    "status": "review",
+    "description": "Vida artificial — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/12-artificial-life/index.html"
   },
   {
@@ -112,8 +112,8 @@
     "number": "13",
     "title": "Conclusão",
     "seconds": 35,
-    "status": "draft",
-    "description": "Síntese e revelação musical.",
+    "status": "review",
+    "description": "Conclusão — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/13-conclusion/index.html"
   },
   {
@@ -121,8 +121,8 @@
     "number": "14",
     "title": "Referências bibliográficas",
     "seconds": 0,
-    "status": "draft",
-    "description": "Fontes efetivamente consultadas.",
+    "status": "review",
+    "description": "Referências bibliográficas — versão 1 integrada; ensaio e validação final pendentes.",
     "path": "scenes/14-references/index.html"
   }
 ]

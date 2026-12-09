@@ -11,3 +11,6 @@
 ## Fundação
 - Manifesto de 14 cenas, storyboard, direção artística, fluxo de trabalho e inventário de recursos.
 - Motor matemático separado, painel de produção e testes iniciais.
+
+## v1
+- Cenas 02–14 implementadas; materiais autênticos locais, montagem de quatro vídeos e demonstração OTCA. Abertura original preservada. Revisão/ensaio ainda pendentes.

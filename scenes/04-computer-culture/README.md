@@ -1,5 +1,3 @@
 # Da matemática à cultura informática
 
-Estado: implementada, em revisão.
-
-BYTE e Dazzler-LIFE; capa original por importar, referência cultural por desenvolver.
+Versão 1 implementada. Estado: revisão / ensaio. Ver `docs/V1.md`.

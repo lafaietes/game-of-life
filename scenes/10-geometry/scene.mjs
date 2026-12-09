@@ -1,0 +1,7 @@
+import {start} from '../../core/scene-runtime.mjs';
+const TAU=Math.PI*2;
+function poly(ctx,points,color,stroke='#5f6572'){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+start({maxCue:0,
+markup(c,{place,credit}){return place(92,75,1420,'<h1 style="font-size:89px">Para além da grelha quadrada.</h1>')+place(100,235,1400,'<p class="lead">A geometria define a vizinhança; B e S são conjuntos de contagens.</p>')+place(100,685,460,'<h2>Quadrada</h2><p class="label">8 · Moore</p>')+place(600,685,460,'<h2>Hexagonal</h2><p class="label">6 · arestas</p>')+place(1100,685,460,'<h2>Triangular</h2><p class="label">3 · arestas</p>')+credit('Exemplos de vizinhanças; outras definições são possíveis · Adamatzky (ed.), 2010');},
+draw(c,t,{ctx,ice,fg}){const y=485;let s=94,originX=300;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){let x=originX+i*s-s/2,yy=y+j*s-s/2;poly(ctx,[[x,yy],[x+s,yy],[x+s,yy+s],[x,yy+s]],i===0&&j===0?ice:'#2d3545');}const radius=72;for(const [q,r] of [[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]]){const x=800+radius*1.5*q,yy=y+Math.sqrt(3)*radius*(r+q/2);poly(ctx,Array.from({length:6},(_,i)=>[x+radius*Math.cos(i*TAU/6),yy+radius*Math.sin(i*TAU/6)]),q===0&&r===0?ice:'#2d3545');}s=158;let h=Math.sqrt(3)*s/2,x=1300-s/2,yy=y+h/3;const L=[x,yy],R=[x+s,yy],U=[x+s/2,yy-h];poly(ctx,[L,R,[x+s/2,yy+h]],'#2d3545');poly(ctx,[L,U,[x-s/2,yy-h]],'#2d3545');poly(ctx,[R,U,[x+1.5*s,yy-h]],'#2d3545');poly(ctx,[L,R,U],ice);}
+});

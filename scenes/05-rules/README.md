@@ -1,5 +1,3 @@
 # A matemática do Jogo da Vida
 
-Estado: implementada, em revisão.
-
-Espaço discreto, regras e atualização simultânea.
+Versão 1 implementada. Estado: revisão / ensaio. Ver `docs/V1.md`.

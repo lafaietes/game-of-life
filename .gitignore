@@ -1,6 +1,7 @@
-# Abertura original com identificação pessoal e recursos locais
 /scenes/01-opening/index.html
+/scenes/01-opening/presentation.html
 /assets/local/
+/revisao_offline.html
 *.mp4
 *.mov
 *.mp3
@@ -8,3 +9,5 @@
 .DS_Store
 node_modules/
 dist/
+
+/apresentacao.html

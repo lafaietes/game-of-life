@@ -1,5 +1,3 @@
 # A dinâmica dos padrões
 
-Estado: implementada, em revisão.
-
-Padrões e evolução do R-pentominó.
+Versão 1 implementada. Estado: revisão / ensaio. Ver `docs/V1.md`.
