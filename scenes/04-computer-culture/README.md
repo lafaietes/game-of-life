@@ -1,5 +1,5 @@
 # Da matemática à cultura informática
 
-Estado: por produzir. BYTE, década de 1980, Bandersnatch.
+Estado: implementada, em revisão.
 
-Consultar `docs/STORYBOARD.md`. Não criar um slide provisório para projeção.
+BYTE e Dazzler-LIFE; capa original por importar, referência cultural por desenvolver.

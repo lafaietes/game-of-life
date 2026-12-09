@@ -1,5 +1,5 @@
 # A matemática do Jogo da Vida
 
-Estado: por produzir. Formalização, vizinhança, simultaneidade, B3/S23.
+Estado: implementada, em revisão.
 
-Consultar `docs/STORYBOARD.md`. Não criar um slide provisório para projeção.
+Espaço discreto, regras e atualização simultânea.

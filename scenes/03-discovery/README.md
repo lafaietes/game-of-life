@@ -1,5 +1,5 @@
 # O nascimento de um fenómeno
 
-Estado: por produzir. Gardner, Gosper, Lifeline.
+Estado: implementada, em revisão.
 
-Consultar `docs/STORYBOARD.md`. Não criar um slide provisório para projeção.
+Gardner, Gosper e Lifeline; artigo original por importar.

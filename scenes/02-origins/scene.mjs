@@ -1,0 +1,8 @@
+import {start} from '../../core/scene-runtime.mjs';
+import {stateFrom,step,coordinates} from '../../core/life-engine.mjs';
+import {glider,rp,gs,rs,bs,os,ls,collision,alone} from '../../core/patterns.mjs';
+start({light:true,maxCue:1,
+markup(cue,{place,credit}){return cue===0?place(95,74,1300,'<h2>A procura de um sistema universal simples.</h2>')+place(115,325,620,'<div class="date">29</div><h2 style="margin-top:24px">John von Neumann</h2><p class="lead">Estados por célula</p>')+place(880,325,620,'<div class="date">2</div><h2 style="margin-top:24px">John H. Conway</h2><p class="lead">Estados por célula</p>')+credit('Von Neumann, 1966 · Entrevista de Conway a Rachel Thomas, 2002'):place(95,90,1200,'<h1>Um jogo sem jogadores.</h1>')+place(100,660,600,'<p class="lead">Configuração inicial</p>')+place(990,660,510,'<p class="lead">Evolução autónoma</p>');},
+assets:cue=>cue===0?[{file:'von-neumann.jpg',alt:'John von Neumann',style:'left:430px;top:185px;width:280px;height:340px;z-index:-1;opacity:.85'},{file:'conway.jpg',alt:'John Horton Conway',style:'left:1190px;top:185px;width:280px;height:340px;z-index:-1;opacity:.85'}]:[],
+draw(cue,t,{ctx,grid,text,line,arrow,fg,sub,ice,paper,assetReady,f,g}){{if(cue===0){for(let i=0;i<29;i++){ctx.fillStyle=`hsl(220,${10+i%6*7}%,${28+i%5*11}%)`;ctx.fillRect(115+(i%10)*24,220+Math.floor(i/10)*24,19,19);}ctx.strokeStyle='#677281';ctx.strokeRect(880,220,53,53);ctx.fillStyle=fg;ctx.fillRect(945,220,53,53);}else{grid(stateFrom(rp),100,280,7,7,48,{ox:-3,oy:-3,fg,lines:true,bg:'#d0ccc2'});let n=Math.min(120,f);grid(rs[n],820,260,32,28,12,{ox:-16,oy:-14,fg});arrow(465,450,735,450,sub);}}}
+});
