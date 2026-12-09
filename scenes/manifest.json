@@ -1,0 +1,128 @@
+[
+  {
+    "id": "01-opening",
+    "number": "01",
+    "title": "O Jogo da Vida",
+    "seconds": 15,
+    "status": "local",
+    "description": "Abertura original aprovada; versão privada a importar sem alterações.",
+    "path": "scenes/01-opening/index.html"
+  },
+  {
+    "id": "02-origins",
+    "number": "02",
+    "title": "Origem e conceção",
+    "seconds": 40,
+    "status": "draft",
+    "description": "Von Neumann, Conway, jogo sem jogadores.",
+    "path": "scenes/02-origins/index.html"
+  },
+  {
+    "id": "03-discovery",
+    "number": "03",
+    "title": "O nascimento de um fenómeno",
+    "seconds": 35,
+    "status": "draft",
+    "description": "Gardner, Gosper, Lifeline.",
+    "path": "scenes/03-discovery/index.html"
+  },
+  {
+    "id": "04-computer-culture",
+    "number": "04",
+    "title": "Da matemática à cultura informática",
+    "seconds": 20,
+    "status": "draft",
+    "description": "BYTE, década de 1980, Bandersnatch.",
+    "path": "scenes/04-computer-culture/index.html"
+  },
+  {
+    "id": "05-rules",
+    "number": "05",
+    "title": "A matemática do Jogo da Vida",
+    "seconds": 65,
+    "status": "draft",
+    "description": "Formalização, vizinhança, simultaneidade, B3/S23.",
+    "path": "scenes/05-rules/index.html"
+  },
+  {
+    "id": "06-patterns",
+    "number": "06",
+    "title": "A dinâmica dos padrões",
+    "seconds": 50,
+    "status": "draft",
+    "description": "Estabilidade, período, translação, R-pentominó.",
+    "path": "scenes/06-patterns/index.html"
+  },
+  {
+    "id": "07-construction",
+    "number": "07",
+    "title": "Dos padrões à construção",
+    "seconds": 60,
+    "status": "draft",
+    "description": "Canhão de Gosper, colisões, informação e lógica.",
+    "path": "scenes/07-construction/index.html"
+  },
+  {
+    "id": "08-computation",
+    "number": "08",
+    "title": "Computação e autorreprodução",
+    "seconds": 60,
+    "status": "draft",
+    "description": "Universalidade, Rendell, Linear Propagator.",
+    "path": "scenes/08-computation/index.html"
+  },
+  {
+    "id": "09-metapixel",
+    "number": "09",
+    "title": "O Jogo da Vida dentro do Jogo da Vida",
+    "seconds": 55,
+    "status": "draft",
+    "description": "OTCA metapixel e níveis de abstração.",
+    "path": "scenes/09-metapixel/index.html"
+  },
+  {
+    "id": "10-geometry",
+    "number": "10",
+    "title": "Para além da grelha quadrada",
+    "seconds": 40,
+    "status": "draft",
+    "description": "Geometrias alternativas e vizinhanças.",
+    "path": "scenes/10-geometry/index.html"
+  },
+  {
+    "id": "11-virtual-worlds",
+    "number": "11",
+    "title": "A influência nos mundos virtuais",
+    "seconds": 40,
+    "status": "draft",
+    "description": "Will Wright, SimCity e simulação.",
+    "path": "scenes/11-virtual-worlds/index.html"
+  },
+  {
+    "id": "12-artificial-life",
+    "number": "12",
+    "title": "Vida artificial",
+    "seconds": 55,
+    "status": "draft",
+    "description": "Creatures, Bandersnatch, Plaything.",
+    "path": "scenes/12-artificial-life/index.html"
+  },
+  {
+    "id": "13-conclusion",
+    "number": "13",
+    "title": "Conclusão",
+    "seconds": 35,
+    "status": "draft",
+    "description": "Síntese e revelação musical.",
+    "path": "scenes/13-conclusion/index.html"
+  },
+  {
+    "id": "14-references",
+    "number": "14",
+    "title": "Referências bibliográficas",
+    "seconds": 0,
+    "status": "draft",
+    "description": "Fontes efetivamente consultadas.",
+    "path": "scenes/14-references/index.html"
+  }
+]
