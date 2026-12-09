@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {stateFrom,step,evolve,translate} from "../core/life-engine.mjs";
+const eq=(a,b)=>assert.deepEqual([...a].sort(),[...b].sort());
+test("célula isolada morre e vazio permanece vazio",()=>{eq(step(stateFrom([[0,0]])),new Set());eq(step(new Set()),new Set());});
+test("bloco estável",()=>{const s=stateFrom([[0,0],[1,0],[0,1],[1,1]]);eq(step(s),s);});
+test("blinker período 2 e atualização simultânea",()=>{const s=stateFrom([[-1,0],[0,0],[1,0]]);eq(step(s),stateFrom([[0,-1],[0,0],[0,1]]));eq(evolve(s,2)[2],s);eq(s,stateFrom([[-1,0],[0,0],[1,0]]));});
+test("glider translada (1,1) após quatro gerações",()=>{const s=stateFrom([[1,0],[2,1],[0,2],[1,2],[2,2]]);eq(evolve(s,4)[4],translate(s,1,1));});
+test("translação com coordenadas negativas",()=>{const s=stateFrom([[0,0],[0,1],[1,0]]);eq(step(translate(s,-80,-100)),translate(step(s),-80,-100));});
+test("valida gerações",()=>{assert.throws(()=>evolve(new Set(),-1),RangeError);});

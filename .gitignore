@@ -1,0 +1,10 @@
+# Abertura original com identificação pessoal e recursos locais
+/scenes/01-opening/index.html
+/assets/local/
+*.mp4
+*.mov
+*.mp3
+*.wav
+.DS_Store
+node_modules/
+dist/
