@@ -21,8 +21,8 @@ export function start(config){
    el.addEventListener(video?'loadeddata':'load',ready,{once:true});el.src='../../assets/local/'+a.file;copy.append(el);if(video){el.load();} }
  }
  function draw(){ctx.clearRect(0,0,W,H);const fg=config.light?'#262933':paper,sub=config.light?'#5e6069':muted;config.draw?.(cue,t,{...api,fg,sub,assetReady,loaded,f:Math.floor(t*9),g:Math.floor(t*3)});}
- function nextCue(delta){const next=clamp(cue+delta,0,config.maxCue);if(next===cue)return;cue=next;t=0;paused=false;show();draw();}
+ function nextCue(delta){const next=clamp(cue+delta,0,config.maxCue);if(next===cue)return false;cue=next;t=0;paused=false;show();draw();return true;}
  function tick(now){let dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;if(!paused)t+=dt;draw();requestAnimationFrame(tick);}
  addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();nextCue(1);}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();nextCue(-1);}else if(e.key===' '){e.preventDefault();paused=!paused;syncMedia();}else if(e.key.toLowerCase()==='r'){t=0;paused=false;show();}else if(e.key.toLowerCase()==='f'){const d=window.parent===window?document:window.parent.document;d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen().catch(()=>{});}});
- window.scene={seek(c,time){cue=clamp(c,0,config.maxCue);t=Math.max(0,time);paused=true;show();draw();},get cue(){return cue;},get maxCue(){return config.maxCue;}};show();requestAnimationFrame(tick);
+ window.scene={advance:nextCue,seek(c,time){cue=clamp(c,0,config.maxCue);t=Math.max(0,time);paused=true;show();draw();},get cue(){return cue;},get maxCue(){return config.maxCue;}};show();requestAnimationFrame(tick);
 }
