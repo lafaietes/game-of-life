@@ -5,7 +5,7 @@
     "title": "O Jogo da Vida",
     "seconds": 15,
     "status": "local",
-    "description": "Abertura original aprovada; versão privada a importar sem alterações.",
+    "description": "Abertura original aprovada; importação local.",
     "path": "scenes/01-opening/index.html"
   },
   {
@@ -13,8 +13,8 @@
     "number": "02",
     "title": "Origem e conceção",
     "seconds": 40,
-    "status": "draft",
-    "description": "Von Neumann, Conway, jogo sem jogadores.",
+    "status": "review",
+    "description": "Comparação de estados, jogo sem jogadores; retratos locais opcionais.",
     "path": "scenes/02-origins/index.html"
   },
   {
@@ -22,8 +22,8 @@
     "number": "03",
     "title": "O nascimento de um fenómeno",
     "seconds": 35,
-    "status": "draft",
-    "description": "Gardner, Gosper, Lifeline.",
+    "status": "review",
+    "description": "Gardner, Gosper e Lifeline; artigo original por importar.",
     "path": "scenes/03-discovery/index.html"
   },
   {
@@ -31,8 +31,8 @@
     "number": "04",
     "title": "Da matemática à cultura informática",
     "seconds": 20,
-    "status": "draft",
-    "description": "BYTE, década de 1980, Bandersnatch.",
+    "status": "review",
+    "description": "BYTE e Dazzler-LIFE; capa original por importar, referência cultural por desenvolver.",
     "path": "scenes/04-computer-culture/index.html"
   },
   {
@@ -40,8 +40,8 @@
     "number": "05",
     "title": "A matemática do Jogo da Vida",
     "seconds": 65,
-    "status": "draft",
-    "description": "Formalização, vizinhança, simultaneidade, B3/S23.",
+    "status": "review",
+    "description": "Espaço discreto, regras e atualização simultânea.",
     "path": "scenes/05-rules/index.html"
   },
   {
@@ -49,8 +49,8 @@
     "number": "06",
     "title": "A dinâmica dos padrões",
     "seconds": 50,
-    "status": "draft",
-    "description": "Estabilidade, período, translação, R-pentominó.",
+    "status": "review",
+    "description": "Padrões e evolução do R-pentominó.",
     "path": "scenes/06-patterns/index.html"
   },
   {
@@ -58,8 +58,8 @@
     "number": "07",
     "title": "Dos padrões à construção",
     "seconds": 60,
-    "status": "draft",
-    "description": "Canhão de Gosper, colisões, informação e lógica.",
+    "status": "review",
+    "description": "Canhão de Gosper e inversão lógica de um sinal.",
     "path": "scenes/07-construction/index.html"
   },
   {
@@ -95,7 +95,7 @@
     "title": "A influência nos mundos virtuais",
     "seconds": 40,
     "status": "draft",
-    "description": "Will Wright, SimCity e simulação.",
+    "description": "Will Wright e SimCity.",
     "path": "scenes/11-virtual-worlds/index.html"
   },
   {

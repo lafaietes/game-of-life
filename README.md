@@ -1,25 +1,13 @@
-# O Jogo da Vida
+# O Jogo da Vida — produção
 
-Base de produção modular de uma apresentação audiovisual sobre Conway. **Não é uma apresentação concluída.**
+Cenas 01–07 disponíveis para revisão local. Abertura original preservada. O modo de revisão está separado do modo de projeção: nenhuma cena não aprovada entra na apresentação final.
 
-## Executar localmente
+## Executar
 
-1. Clonar o repositório e abrir a pasta no VS Code.
-2. Importar o ficheiro original aprovado em `scenes/01-opening/index.html` (não é publicado neste repositório público).
-3. Na raiz, executar `python3 -m http.server 8000` e abrir http://localhost:8000. Em Windows, usar `py -m http.server 8000` se necessário. Alternativamente, usar a extensão Live Server.
-4. O painel indica quais cenas existem e podem ser abertas. O modo apresentação só inclui cenas aprovadas ou a abertura local. As cenas em rascunho não são projetadas.
-5. No modo apresentação, Page Up / Page Down navegam entre cenas; Esc sai do modo de apresentação. Os controlos próprios da abertura mantêm-se. Pressionar F dentro da abertura para ecrã inteiro.
+Na raiz do projeto: `python3 -m http.server 8000`. Abrir http://localhost:8000 e escolher **Rever cenas produzidas**. No GitHub público, importar a abertura original localmente em `scenes/01-opening/index.html`, sem a publicar. A cópia privada ZIP já contém a abertura.
 
-## Testes
+Page Up / Page Down: cenas; Enter / Backspace: passos internos; Espaço: pausa; R: repetir a animação; F: ecrã inteiro. Na abertura mantêm-se os controlos originais.
 
-Com Node.js instalado, executar `node --test`. Não há dependências npm nesta fase.
+`node --test` executa os testes matemáticos e do manifesto (Node.js opcional para desenvolvimento; não é necessário para projetar).
 
-## Documentação
-
-- [Storyboard](docs/STORYBOARD.md)
-- [Direção artística](docs/ART_DIRECTION.md)
-- [Fluxo de produção e critérios de aceitação](docs/WORKFLOW.md)
-- [Inventário de recursos](docs/ASSETS.md)
-- [Registo de alterações](docs/CHANGELOG.md)
-
-O repositório é público. Não incluir dados pessoais, gravações ou material de terceiros sem verificar permissões. Os conteúdos e o guião final são da autoria do apresentador.
+Ver `docs/BLOCK_01.md` para o estado atual, recursos históricos a importar, critérios científicos e limitações. O storyboard e a direção artística da fundação permanecem a referência de produção. Nenhuma gravação ou recurso protegido está incluído.

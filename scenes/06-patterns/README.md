@@ -1,5 +1,5 @@
 # A dinâmica dos padrões
 
-Estado: por produzir. Estabilidade, período, translação, R-pentominó.
+Estado: implementada, em revisão.
 
-Consultar `docs/STORYBOARD.md`. Não criar um slide provisório para projeção.
+Padrões e evolução do R-pentominó.

@@ -1,5 +1,5 @@
 # Origem e conceção
 
-Estado: por produzir. Von Neumann, Conway, jogo sem jogadores.
+Estado: implementada, em revisão.
 
-Consultar `docs/STORYBOARD.md`. Não criar um slide provisório para projeção.
+Comparação de estados, jogo sem jogadores; retratos locais opcionais.
