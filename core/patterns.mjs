@@ -1,0 +1,3 @@
+import {stateFrom,evolve} from './life-engine.mjs';
+export const glider=[[1,0],[2,1],[0,2],[1,2],[2,2]],rp=[[0,-1],[1,-1],[-1,0],[0,0],[0,1]],gun=[[24,0],[22,1],[24,1],[12,2],[13,2],[20,2],[21,2],[34,2],[35,2],[11,3],[15,3],[20,3],[21,3],[34,3],[35,3],[0,4],[1,4],[10,4],[16,4],[20,4],[21,4],[0,5],[1,5],[10,5],[14,5],[16,5],[17,5],[22,5],[24,5],[10,6],[16,6],[24,6],[11,7],[15,7],[12,8],[13,8]];
+export const series=(p,n)=>evolve(stateFrom(p),n); export const gs=series(gun,240),rs=series(rp,120),bs=series([[0,0],[1,0],[0,1],[1,1]],1),os=series([[-1,0],[0,0],[1,0]],2),ls=series(glider,48),collision=series([...glider,...glider.map(([x,y])=>[10-x,10-y])],32),alone=series(glider,32);

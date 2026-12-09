@@ -1,0 +1,13 @@
+/scenes/01-opening/index.html
+/scenes/01-opening/presentation.html
+/assets/local/
+/revisao_offline.html
+*.mp4
+*.mov
+*.mp3
+*.wav
+.DS_Store
+node_modules/
+dist/
+
+/apresentacao.html

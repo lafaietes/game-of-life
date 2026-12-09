@@ -1,0 +1,128 @@
+[
+  {
+    "id": "01-opening",
+    "number": "01",
+    "title": "O Jogo da Vida",
+    "seconds": 15,
+    "status": "local",
+    "description": "Abertura original aprovada; importação local.",
+    "path": "scenes/01-opening/index.html"
+  },
+  {
+    "id": "02-origins",
+    "number": "02",
+    "title": "Origem e conceção",
+    "seconds": 40,
+    "status": "review",
+    "description": "Origem e conceção — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/02-origins/index.html"
+  },
+  {
+    "id": "03-discovery",
+    "number": "03",
+    "title": "O nascimento de um fenómeno",
+    "seconds": 35,
+    "status": "review",
+    "description": "O nascimento de um fenómeno — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/03-discovery/index.html"
+  },
+  {
+    "id": "04-computer-culture",
+    "number": "04",
+    "title": "Da matemática à cultura informática",
+    "seconds": 20,
+    "status": "review",
+    "description": "Da matemática à cultura informática — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/04-computer-culture/index.html"
+  },
+  {
+    "id": "05-rules",
+    "number": "05",
+    "title": "A matemática do Jogo da Vida",
+    "seconds": 65,
+    "status": "review",
+    "description": "A matemática do Jogo da Vida — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/05-rules/index.html"
+  },
+  {
+    "id": "06-patterns",
+    "number": "06",
+    "title": "A dinâmica dos padrões",
+    "seconds": 50,
+    "status": "review",
+    "description": "A dinâmica dos padrões — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/06-patterns/index.html"
+  },
+  {
+    "id": "07-construction",
+    "number": "07",
+    "title": "Dos padrões à construção",
+    "seconds": 60,
+    "status": "review",
+    "description": "Dos padrões à construção — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/07-construction/index.html"
+  },
+  {
+    "id": "08-computation",
+    "number": "08",
+    "title": "Computação e autorreprodução",
+    "seconds": 60,
+    "status": "review",
+    "description": "Computação e autorreprodução — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/08-computation/index.html"
+  },
+  {
+    "id": "09-metapixel",
+    "number": "09",
+    "title": "O Jogo da Vida dentro do Jogo da Vida",
+    "seconds": 55,
+    "status": "review",
+    "description": "O Jogo da Vida dentro do Jogo da Vida — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/09-metapixel/index.html"
+  },
+  {
+    "id": "10-geometry",
+    "number": "10",
+    "title": "Para além da grelha quadrada",
+    "seconds": 40,
+    "status": "review",
+    "description": "Para além da grelha quadrada — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/10-geometry/index.html"
+  },
+  {
+    "id": "11-virtual-worlds",
+    "number": "11",
+    "title": "A influência nos mundos virtuais",
+    "seconds": 40,
+    "status": "review",
+    "description": "A influência nos mundos virtuais — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/11-virtual-worlds/index.html"
+  },
+  {
+    "id": "12-artificial-life",
+    "number": "12",
+    "title": "Vida artificial",
+    "seconds": 55,
+    "status": "review",
+    "description": "Vida artificial — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/12-artificial-life/index.html"
+  },
+  {
+    "id": "13-conclusion",
+    "number": "13",
+    "title": "Conclusão",
+    "seconds": 35,
+    "status": "review",
+    "description": "Conclusão — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/13-conclusion/index.html"
+  },
+  {
+    "id": "14-references",
+    "number": "14",
+    "title": "Referências bibliográficas",
+    "seconds": 0,
+    "status": "review",
+    "description": "Referências bibliográficas — versão 1 integrada; ensaio e validação final pendentes.",
+    "path": "scenes/14-references/index.html"
+  }
+]

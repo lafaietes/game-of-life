@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Jogo da Vida — Abertura</title>
+<style>
+:root{color-scheme:dark;--paper:#f0eee7;--black:#0c0e13;--dim:#b3b5bf;--sans:"Inter Display","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050609}body{font-family:var(--sans);color:var(--paper)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;overflow:hidden;background:var(--black);isolation:isolate}
+#life{position:absolute;inset:0;width:1600px;height:900px;display:block}
+#titleScene{position:absolute;inset:0;pointer-events:none;opacity:0}
+#titleScene h1{position:absolute;left:95px;bottom:145px;margin:0;font-size:158px;line-height:.98;font-weight:500;letter-spacing:-.045em;white-space:nowrap;transform-origin:left bottom;color:var(--paper)}
+#titleScene .byline{position:absolute;bottom:66px;left:101px;right:101px;display:flex;align-items:flex-end;justify-content:space-between;font-size:21px;letter-spacing:-.01em;line-height:1.35;color:var(--paper)}
+#titleScene .byline small{display:block;color:var(--dim);font-size:17px;font-weight:400;margin-top:4px;letter-spacing:0}
+#titleScene .year{font-size:23px;font-weight:400;letter-spacing:-.01em;text-align:right;color:var(--dim)}
+#titleScene .line{position:absolute;left:101px;right:101px;bottom:125px;height:1px;background:transparent}
+#titleScene .name{display:block;font-weight:500}
+#context{position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);white-space:nowrap;font-size:23px;color:#c2c3ca;font-weight:400;letter-spacing:.01em;opacity:0;pointer-events:none}
+#control{position:fixed;right:14px;bottom:14px;display:flex;gap:6px;opacity:0;transition:opacity .2s;z-index:5;pointer-events:none}body.controls #control,#control:focus-within{opacity:1;pointer-events:auto}
+button{border:1px solid #444854;background:#141720;color:#eaeaf0;font:13px system-ui;padding:9px 13px;border-radius:4px;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Abertura: O Jogo da Vida">
+  <canvas id="life" width="1600" height="900" aria-label="Evolução do R-pentominó e representação espaço-temporal das suas primeiras 120 gerações"></canvas>
+  <div id="context" aria-hidden="true"></div>
+  <section id="titleScene" aria-label="Título da apresentação">
+    <h1>O Jogo da Vida</h1>
+    <div class="line"></div>
+    <div class="byline"><div><small>História da Matemática Recreativa · Ciências ULisboa</small></div><div class="year">John Horton Conway<br>1970</div></div>
+  </section>
+</main>
+<div id="control"><button id="replay">Repetir (R)</button><button id="pause">Pausar (Espaço)</button><button id="skip">Título (→)</button><button id="full">Ecrã inteiro (F)</button></div>
+<p class="sr">R para repetir, espaço para pausar, seta direita para saltar para o título e F para ecrã inteiro. H mostra os controlos.</p>
+<script>
+'use strict';
+/* Motor independente do layout: universo infinito representado por um conjunto esparso. */
+const Life = (()=>{
+  const key=(x,y)=>`${x},${y}`;
+  const fromKey=k=>k.split(',').map(Number);
+  function next(state){
+    const counts=new Map();
+    for(const k of state){const [x,y]=fromKey(k);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const n=key(x+dx,y+dy);counts.set(n,(counts.get(n)||0)+1);}}
+    const result=new Set();for(const [k,n] of counts)if(n===3||(n===2&&state.has(k)))result.add(k);return result;
+  }
+  const seed=new Set([[0,-1],[1,-1],[-1,0],[0,0],[0,1]].map(([x,y])=>key(x,y)));
+  const states=[seed];for(let i=0;i<120;i++)states.push(next(states.at(-1)));
+  const coordinates=states.map(s=>Array.from(s,fromKey));
+  return {next,seed,states,coordinates};
+})();
+const W=1600,H=900,canvas=document.querySelector('#life'),ctx=canvas.getContext('2d',{alpha:false}),stage=document.querySelector('#stage'),title=document.querySelector('#titleScene'),context=document.querySelector('#context');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const mix=(a,b,t)=>a+(b-a)*t;const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};const cubic=x=>1-Math.pow(1-clamp(x),3);
+const palette={bg:'#0c0e13',ivory:[240,238,231],cool:[146,158,196],shadow:[65,77,111]};
+function rgba(c,a){return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a)})`}
+function resize(){stage.style.setProperty('--scale',Math.min(innerWidth/W,innerHeight/H));}
+addEventListener('resize',resize);resize();
+// A projeção conserva as coordenadas da grelha e acrescenta um eixo temporal.
+// Cada plano empilhado contém exclusivamente células vivas daquela geração.
+function raw(x,y,g){return [g*0.68+x*0.72-y*0.62, g*0.055+x*0.43+y*0.49]}
+let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+for(let g=0;g<Life.coordinates.length;g++)for(const [x,y] of Life.coordinates[g]){const [u,v]=raw(x,y,g);minX=Math.min(minX,u);maxX=Math.max(maxX,u);minY=Math.min(minY,v);maxY=Math.max(maxY,v);}
+const spanX=maxX-minX,spanY=maxY-minY;
+function world(x,y,g,scale,ox,oy){const [u,v]=raw(x,y,g);return [ox+(u-minX)*scale,oy+(v-minY)*scale]}
+function clear(){ctx.fillStyle=palette.bg;ctx.fillRect(0,0,W,H);}
+function seedView(t,opacity){if(opacity<=0)return;const generation=t<2.1?0:Math.min(120,Math.floor(Math.pow(clamp((t-2.1)/5.2),1.85)*120));const coords=Life.coordinates[generation];let extent=2;for(const [x,y] of coords)extent=Math.max(extent,Math.abs(x),Math.abs(y));const side=mix(99,Math.min(99,580/(2*extent+1)),smooth((t-2.1)/3.2));const cx=W/2,cy=H*.44;
+  // Thin lines appear only around the actual live cells. No decorative full-screen grid.
+  for(const [x,y] of coords){let px=cx+x*side-side*.5,py=cy+y*side-side*.5;const birth=generation===0||!Life.states[generation-1].has(`${x},${y}`);ctx.fillStyle=rgba(birth?palette.ivory:palette.cool,opacity*(birth?1:.82));const gap=Math.max(1.5,side*.075);ctx.fillRect(px+gap/2,py+gap/2,side-gap,side-gap);}
+}
+function traceView(t,opacity,countOverride,excludeFront=false){if(opacity<=0)return;const reveal=smooth((t-5.0)/4.3);const count=countOverride??Math.max(1,Math.floor(120*reveal));const settle=smooth((t-8.6)/2.0);const scale=Math.min(1350/spanX,440/spanY);const ox=(W-spanX*scale)/2;const oy=mix(165,84,settle);const sz=scale*.72;
+  // Draw space-time slices back to front. The final slice is distinguished by ivory.
+  for(let g=0;g<=count;g++){
+    const isFront=g===count;if(excludeFront&&isFront)continue;const age=count-g;const alpha=isFront?.96:mix(.14,.46,Math.pow(1-age/Math.max(count,1),2));
+    ctx.fillStyle=rgba(isFront?palette.ivory:palette.cool,opacity*alpha);
+    for(const [x,y] of Life.coordinates[g]){const [px,py]=world(x,y,g,scale,ox,oy);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+sz*.72,py+sz*.43);ctx.lineTo(px+sz*.10,py+sz*.92);ctx.lineTo(px-sz*.62,py+sz*.49);ctx.closePath();ctx.fill();}
+  }
+}
+let elapsed=0,previous=performance.now(),paused=false;const DURATION=13.8;let lastRendered=-1;
+// A mesma geração passa, geometricamente, de quadrados a paralelogramos.
+const T0=5.1,T1=7.3,G0=Math.floor(Math.pow(clamp((T0-2.1)/5.2),1.85)*120);
+function morph(t){
+  const p=smooth((t-T0)/(T1-T0)),coords=Life.coordinates[G0];
+  let extent=2;for(const [x,y] of coords)extent=Math.max(extent,Math.abs(x),Math.abs(y));
+  const side=mix(99,Math.min(99,580/(2*extent+1)),smooth((T0-2.1)/3.2));
+  const gap=Math.max(1.5,side*.075),scale=Math.min(1350/spanX,440/spanY),ox=(W-spanX*scale)/2,oy=165,sz=scale*.72;
+  traceView(t,p,G0,true);
+  for(const [x,y] of coords){
+    const px=W/2+x*side-side*.5+gap/2,py=H*.44+y*side-side*.5+gap/2,s=side-gap;
+    const src=[[px,py],[px+s,py],[px+s,py+s],[px,py+s]], [u,v]=world(x,y,G0,scale,ox,oy);
+    const dst=[[u,v],[u+sz*.72,v+sz*.43],[u+sz*.10,v+sz*.92],[u-sz*.62,v+sz*.49]];
+    const birth=!Life.states[G0-1].has(`${x},${y}`),color=(birth?palette.ivory:palette.cool).map((c,i)=>Math.round(mix(c,palette.ivory[i],p)));
+    ctx.fillStyle=rgba(color,mix(birth?1:.82,.96,p));ctx.beginPath();src.forEach(([a,b],i)=>{const xx=mix(a,dst[i][0],p),yy=mix(b,dst[i][1],p);i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);});ctx.closePath();ctx.fill();
+  }
+}
+function render(t){clear();if(t<T0)seedView(t,smooth(t/.65));else if(t<T1)morph(t);else traceView(t,1,Math.min(120,G0+Math.floor((120-G0)*smooth((t-T1)/1.95))));
+  const intro=smooth((t-.8)/.8)*(1-smooth((t-2.0)/.7));context.style.opacity=intro;
+  const q=cubic((t-9.15)/1.9);title.style.opacity=q;title.querySelector('h1').style.transform=`translateY(${(1-q)*25}px)`;title.querySelector('.byline').style.opacity=smooth((t-10.0)/1.3);title.querySelector('.line').style.opacity=smooth((t-9.8)/1.4);
+}
+function tick(now){const dt=Math.min(.1,(now-previous)/1000);previous=now;if(!paused)elapsed=Math.min(DURATION,elapsed+dt);if(elapsed!==lastRendered){render(elapsed);lastRendered=elapsed;}requestAnimationFrame(tick);}
+function replay(){elapsed=0;paused=false;lastRendered=-1;updatePause();}
+function updatePause(){document.querySelector('#pause').textContent=paused?'Continuar (Espaço)':'Pausar (Espaço)';}
+function pause(){paused=!paused;updatePause();}
+function skip(){elapsed=DURATION;lastRendered=-1;}
+async function full(){try{const d=window.parent===window?document:window.parent.document;if(d.fullscreenElement)await d.exitFullscreen();else await d.documentElement.requestFullscreen();}catch(e){console.warn('Ecrã inteiro indisponível neste navegador.',e);}}
+for(const [id,fn] of Object.entries({replay,pause,skip,full}))document.querySelector('#'+id).addEventListener('click',fn);
+addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();if([' ','arrowright','arrowleft','r','f','h','home','end'].includes(k))e.preventDefault();if(k==='r'||k==='home'||k==='arrowleft')replay();else if(k===' ')pause();else if(k==='arrowright'||k==='end')skip();else if(k==='f')full();else if(k==='h')document.body.classList.toggle('controls');});
+// Standalone preview / deterministic QA interface; the slide itself has no persistent controls.
+window.opening={Life,seek(t){elapsed=clamp(t,0,DURATION);paused=true;render(elapsed);lastRendered=elapsed;updatePause();},replay,skip};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
